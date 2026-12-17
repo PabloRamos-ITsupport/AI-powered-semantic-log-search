@@ -2,7 +2,7 @@
 
 Buscador semántico de registros de sistemas basado en inteligencia artificial, desarrollado con Python, Streamlit y PostgreSQL. Permite encontrar logs relacionados con una consulta en lenguaje natural, aunque no utilicen exactamente las mismas palabras.
 
-📌 Descripción del proyecto
+## 📌 Descripción del proyecto
 
 Este proyecto consiste en desarrollar una herramienta que facilita la búsqueda y localización de incidencias dentro de grandes cantidades de logs.
 
@@ -10,7 +10,7 @@ A diferencia de los buscadores tradicionales basados en palabras clave, utiliza 
 
 El sistema utiliza PostgreSQL junto con la extensión pgvector para almacenar y realizar búsquedas vectoriales de forma eficiente.
 
-🚀 Características principales
+## 🚀 Características principales
 
 - **Búsqueda semántica:** permite buscar logs utilizando lenguaje natural.
 - **Inteligencia artificial:** utiliza Sentence Transformers para generar embeddings.
@@ -21,7 +21,7 @@ El sistema utiliza PostgreSQL junto con la extensión pgvector para almacenar y 
 - **Interfaz web:** desarrollada con Streamlit.
 - **Medición de rendimiento:** incluye un script para medir los tiempos de generación de embeddings y consultas a PostgreSQL.
 
-🛠️ Tecnologías utilizadas
+## 🛠️ Tecnologías utilizadas
 
 | Tecnología | Función |
 |---|---|
@@ -34,7 +34,7 @@ El sistema utiliza PostgreSQL junto con la extensión pgvector para almacenar y 
 | HNSW | Índice para acelerar búsquedas |
 | Docker | Contenedorización del entorno |
 
-🧠 Modelo de inteligencia artificial
+## 🧠 Modelo de inteligencia artificial
 
 Se utiliza el modelo:
 
@@ -44,7 +44,7 @@ Este modelo transforma los textos en vectores de **384 dimensiones**, permitiend
 
 Los embeddings se generan utilizando normalización para facilitar las comparaciones mediante distancia coseno.
 
-⚙️ Funcionamiento
+## ⚙️ Funcionamiento
 
 El funcionamiento general del sistema es el siguiente:
 
@@ -56,7 +56,7 @@ El funcionamiento general del sistema es el siguiente:
 6. Se eliminan los resultados duplicados.
 7. Streamlit muestra los resultados al usuario.
 
-📊 Optimización del rendimiento
+## 📊 Optimización del rendimiento
 
 Se ha implementado un índice HNSW para mejorar la velocidad de las búsquedas vectoriales.
 
@@ -75,7 +75,7 @@ En una de las pruebas realizadas, el tiempo de ejecución pasó de **12,264 ms a
 
 Los resultados corresponden a las condiciones concretas de esa prueba y pueden variar según el equipo y los datos.
 
-📁 Archivos principales
+## 📁 Archivos principales
 
 | Archivo | Descripción |
 |---|---|
@@ -83,7 +83,7 @@ Los resultados corresponden a las condiciones concretas de esa prueba y pueden v
 | `probar_embeddings.py` | Prueba de generación de embeddings |
 | `medir_rendimiento.py` | Medición del rendimiento de las búsquedas |
 
-💻 Instalación y ejecución
+## 💻 Instalación y ejecución
 
 ### 1. Clonar el repositorio
 
@@ -126,7 +126,7 @@ La aplicación estará disponible normalmente en:
 
 **Nota:** La base de datos debe estar previamente configurada, contener la tabla `logs` y disponer de embeddings generados con el mismo modelo utilizado por la aplicación.
 
-📈 Pruebas de rendimiento
+## 📈 Pruebas de rendimiento
 
 Para ejecutar las pruebas de rendimiento:
 
@@ -140,7 +140,7 @@ El script realiza cinco consultas de prueba y mide:
 - Tiempo de consulta a PostgreSQL.
 - Tiempo total de cada búsqueda.
 
-🔮 Posibles mejoras futuras
+## 🔮 Posibles mejoras futuras
 
 - Incorporar filtros por fechas, servicios y niveles de gravedad.
 - Añadir autenticación y gestión de usuarios.
@@ -149,7 +149,7 @@ El script realiza cinco consultas de prueba y mide:
 - Incorporar análisis inteligente y recomendaciones de posibles soluciones.
 - Mejorar la visualización y estadísticas de los logs.
 
-👨‍💻 Autor
+## 👨‍💻 Autor
 
 Proyecto desarrollado como trabajo académico.
 
