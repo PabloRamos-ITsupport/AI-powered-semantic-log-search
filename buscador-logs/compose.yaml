@@ -1,0 +1,60 @@
+﻿services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: logs-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: logsdb
+      POSTGRES_USER: logsuser
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U logsuser -d logsdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: ./app
+    container_name: logs-app
+    restart: "no"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: logsdb
+      DB_USER: logsuser
+      DB_PASSWORD: admin
+      HF_HOME: /root/.cache/huggingface
+    volumes:
+      - modelo_cache:/root/.cache/huggingface
+    depends_on:
+      postgres:
+        condition: service_healthy
+  
+  web:
+    build: ./app
+    container_name: logs-web
+    restart: unless-stopped
+    command: ["streamlit", "run", "web.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: logsdb
+      DB_USER: logsuser
+      DB_PASSWORD: admin
+      HF_HOME: /root/.cache/huggingface
+    volumes:
+      - modelo_cache:/root/.cache/huggingface
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  modelo_cache:
