@@ -1,4 +1,4 @@
-🔎 Buscador Semántico de Logs
+## 🔎 Buscador Semántico de Logs
 
 Buscador semántico de registros de sistemas basado en inteligencia artificial, desarrollado con Python, Streamlit y PostgreSQL. Permite encontrar logs relacionados con una consulta en lenguaje natural, aunque no utilicen exactamente las mismas palabras.
 
